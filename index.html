@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for u Moh.Nazif Darwisy ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:linear-gradient(135deg,#1b4332,#588157,#dad7cd);
+color:white;
+}
+
+/* FLOATING EMOJI */
+
+.floating{
+position:absolute;
+animation:float linear infinite;
+pointer-events:none;
+opacity:.9;
+}
+
+@keyframes float{
+from{
+transform:translateY(110vh) rotate(0deg);
+}
+to{
+transform:translateY(-120vh) rotate(360deg);
+}
+}
+
+/* SCREEN */
+
+.screen{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+z-index:1;
+}
+
+.hidden{
+display:none !important;
+}
+
+h1{
+
+
+
+font-size:3rem;
+margin-bottom:20px;
+text-shadow:0 0 15px rgba(255,255,255,.4);
+}
+#giftScreen h1{
+
+font-size:58px;
+
+font-weight:700;
+
+letter-spacing:1px;
+
+margin-bottom:15px;
+
+}
+#giftScreen p{
+
+font-size:21px;
+
+letter-spacing:2px;
+
+color:#f7f7f7;
+
+margin-bottom:55px;
+
+}
+p{
+font-size:1.2rem;
+margin-bottom:20px;
+}
+
+/* BUTTON */
+
+.btn{
+padding:15px 35px;
+margin:10px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-size:18px;
+font-weight:bold;
+
+background:white;
+color:#1b4332;
+
+box-shadow:
+0 8px 0 #cfcfcf,
+0 10px 20px rgba(0,0,0,.3);
+
+transition:.2s;
+}
+
+.btn:active{
+transform:translateY(5px);
+
+box-shadow:
+0 3px 0 #cfcfcf,
+0 5px 10px rgba(0,0,0,.3);
+}
+
+/* LOADING */
+
+.loader{
+font-size:80px;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.3);
+}
+}
+
+/* PASSWORD */
+
+.error-message{
+min-height:60px;
+margin-bottom:15px;
+padding:12px 20px;
+border-radius:15px;
+
+background:rgba(255,0,0,.2);
+border:2px solid #ff8a8a;
+color:#fff;
+
+font-size:18px;
+font-weight:bold;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+box-shadow:0 0 15px rgba(255,0,0,.3);
+}
+
+#password{
+width:280px;
+padding:15px;
+font-size:35px;
+text-align:center;
+letter-spacing:5px;
+
+border:none;
+border-radius:15px;
+
+margin-bottom:20px;
+}
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(3,90px);
+gap:15px;
+}
+
+.key{
+height:80px;
+
+border:none;
+border-radius:20px;
+
+font-size:22px;
+font-weight:bold;
+
+background:white;
+color:#1b4332;
+
+cursor:pointer;
+
+box-shadow:
+0 8px 0 #cfcfcf,
+0 10px 20px rgba(0,0,0,.3);
+}
+
+.key:active{
+transform:translateY(5px);
+
+box-shadow:
+0 3px 0 #cfcfcf,
+0 5px 10px rgba(0,0,0,.3);
+}
+
+.success{
+background:rgba(0,255,100,.2);
+border:2px solid #8dffb4;
+color:white;
+}
+#heartContainer{
+position:absolute;
+width:100%;
+height:100%;
+left:0;
+top:0;
+overflow:hidden;
+}
+
+.gameHeart{
+position:absolute;
+font-size:80px;
+cursor:pointer;
+user-select:none;
+z-index:999;
+
+filter:
+drop-shadow(0 0 10px white)
+drop-shadow(0 0 20px pink);
+
+animation:fallHeart linear forwards;
+}
+
+@keyframes fallHeart{
+
+from{
+transform:translateY(-120px);
+}
+
+to{
+transform:translateY(110vh);
+}
+
+}
+
+.photo-grid{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+margin-top:30px;
+}
+
+.polaroid{
+background:white;
+padding:10px 10px 40px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+.polaroid img{
+width:200px;
+height:200px;
+object-fit:cover;
+display:block;
+border-radius:6px;
+}
+
+#letterScreen{
+background:linear-gradient(
+135deg,
+#1b4332,
+#588157,
+#dad7cd
+);
+
+overflow-y:auto;
+
+padding:220px 20px 80px;
+
+justify-content:flex-start;
+align-items:center;
+
+}
+
+/* animasi muncul */
+#letterContent.show{
+transform:scale(1);
+opacity:1;
+}
+
+/* teks isi surat */
+.letter-text{
+text-align:justify;
+width:100%;
+font-weight:300;
+}
+
+/* bagian bawah signature */
+.signature{
+text-align:left;
+width:100%;
+margin-top:25px;
+font-style:italic;
+}
+
+/* emoji background samping */
+.emoji-side{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:0;
+}
+
+.emoji-side span{
+position:absolute;
+font-size:28px;
+opacity:0.25;
+animation:floatEmoji 8s linear infinite;
+}
+
+@keyframes floatEmoji{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-20vh);}
+}
+#letterContent{
+width:100%;
+max-width:900px;
+margin:0 auto;
+padding:100px 20px 40px;
+
+position:relative;
+z-index:10;
+}
+
+.stickerRain{
+position:fixed;
+top:-50px;
+font-size:40px;
+pointer-events:none;
+z-index:1;
+animation:rainFall linear forwards;
+}
+
+.letter-paper{
+font-family:'Cormorant Garamond',serif;
+position:relative;
+width:100%;
+max-width:720px;
+margin:0 auto;
+
+background:#fffdf7;
+
+padding:60px;
+
+border-radius:24px;
+
+box-shadow:0 25px 60px rgba(0,0,0,.25);
+
+color:#2f3e34;
+}
+
+.letter-paper::before{
+content:"";
+
+position:absolute;
+
+top:-15px;
+left:50%;
+
+transform:
+translateX(-50%)
+rotate(-3deg);
+
+width:140px;
+height:35px;
+
+background:
+rgba(255,255,255,.75);
+
+border-radius:5px;
+
+box-shadow:
+0 2px 10px rgba(0,0,0,.1);
+}
+
+.letter-text{
+text-align:justify;
+font-size:22px;
+line-height:2.2;
+color:#1b4332;
+font-family:'Cormorant Garamond',serif;
+font-weight:500;
+}
+
+.signature{
+text-align:left;
+margin-top:40px;
+}
+
+.gift-decor::before{
+top:10%;
+left:-20%;
+}
+
+.gift-decor::after{
+bottom:10%;
+right:-20%;
+animation-direction:reverse;
+}
+
+#loveCanvas{
+background:white;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,.2);
+cursor:url('https://cdn-icons-png.flaticon.com/32/1827/1827933.png'), auto;
+}
+#memoryGame{
+display:grid;
+grid-template-columns:repeat(4,120px);
+gap:15px;
+margin-top:30px;
+}
+
+.card{
+width:120px;
+height:120px;
+background:white;
+border-radius:15px;
+cursor:pointer;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:55px;
+
+transform-style:preserve-3d;
+transition:.4s;
+}
+
+.card.flipped{
+background:#fff;
+}
+
+.card.matched{
+background:#d8f3dc;
+pointer-events:none;
+}
+/* AMPLOP BARU */
+
+#envelopeBox{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+margin-top:30px;
+}
+
+#envelope{
+position:relative;
+width:280px;
+height:180px;
+cursor:pointer;
+transition:1s;
+}
+
+.envelope-body{
+position:absolute;
+bottom:0;
+left:0;
+
+width:100%;
+height:120px;
+
+background:linear-gradient(
+135deg,
+#f8f5f0,
+#e9eddf,
+#d8e2dc
+);
+
+border-radius:0 0 20px 20px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.envelope-body:before{
+content:"";
+position:absolute;
+left:0;
+top:0;
+
+border-left:140px solid transparent;
+border-right:140px solid transparent;
+border-bottom:100px solid #ffd6e0;
+}
+
+.envelope-flap{
+position:absolute;
+top:0;
+left:0;
+
+width:0;
+height:0;
+
+border-left:140px solid transparent;
+border-right:140px solid transparent;
+border-top:100px solid #a3b18a;
+
+transform-origin:top;
+transition:.8s;
+z-index:5;
+}
+
+.seal{
+position:absolute;
+bottom:45px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:55px;
+height:55px;
+
+border-radius:50%;
+
+background:#dad7cd;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:26px;
+
+z-index:6;
+
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.open-text{
+position:absolute;
+bottom:5px;
+left:50%;
+transform:translateX(-50%);
+
+font-weight:bold;
+letter-spacing:3px;
+color:#588157;
+}
+
+.hint-text{
+margin-top:20px;
+font-size:18px;
+}
+
+#envelope.open .envelope-flap{
+transform:rotateX(180deg);
+}
+
+#envelope.open{
+opacity:0;
+transform:scale(1.2);
+}
+.corner{
+position:absolute;
+font-size:35px;
+}
+
+.tl{
+top:15px;
+left:15px;
+}
+
+.tr{
+top:15px;
+right:15px;
+}
+
+.bl{
+bottom:15px;
+left:15px;
+}
+
+.br{
+bottom:15px;
+right:15px;
+}
+/* GIFT BOX MEWAH */
+
+#giftBox{
+
+position:relative;
+
+width:240px;
+height:235px;
+
+margin:auto;
+
+cursor:pointer;
+
+transition:.6s;
+
+animation:giftFloat 3s ease-in-out infinite;
+
+filter:drop-shadow(0 20px 30px rgba(0,0,0,.18));
+
+}
+
+.gift-body{
+
+position:absolute;
+
+bottom:0;
+
+width:240px;
+height:175px;
+
+border-radius:28px;
+
+background:
+linear-gradient(
+145deg,
+#fffdf8,
+#ebe7de
+);
+
+border:2px solid rgba(255,255,255,.6);
+
+box-shadow:
+
+inset 0 3px 6px rgba(255,255,255,.8),
+
+0 18px 35px rgba(0,0,0,.15);
+
+}
+.gift-lid{
+transition:1s;
+transform-origin:top;
+position:absolute;
+
+top:0;
+
+left:-8px;
+
+width:256px;
+height:68px;
+
+border-radius:30px;
+
+background:
+linear-gradient(
+145deg,
+#ffffff,
+#ece8df
+);
+
+border:2px solid rgba(255,255,255,.8);
+
+box-shadow:
+
+0 12px 25px rgba(0,0,0,.12),
+
+inset 0 2px 4px rgba(255,255,255,.9);
+
+z-index:3;
+
+}
+.gift-ribbon-v{
+
+position:absolute;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:30px;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#9caf88,
+
+#6f8d62
+
+);
+
+}
+
+.gift-ribbon-h{
+
+position:absolute;
+
+top:42px;
+
+width:100%;
+
+height:30px;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#9caf88,
+
+#6f8d62
+
+);
+
+}
+.gift-bow{
+
+position:absolute;
+
+top:-42px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+font-size:70px;
+
+z-index:10;
+
+animation:bowFloat 2s ease-in-out infinite;
+
+}
+/* GIFT CARD */
+
+.gift-card{
+
+width:760px;
+max-width:90%;
+
+padding:70px 60px;
+
+border-radius:45px;
+
+background:rgba(255,255,255,.10);
+
+backdrop-filter:blur(35px);
+
+border:
+border:1px solid rgba(255,255,255,.18);
+
+box-shadow:
+
+0 25px 60px rgba(0,0,0,.12),
+
+inset 0 1px 1px rgba(255,255,255,.4);
+
+text-align:center;
+
+position:relative;
+
+overflow:hidden;
+
+}
+.gift-card::before{
+
+content:"";
+
+position:absolute;
+
+width:280px;
+height:280px;
+
+background:
+rgba(255,255,255,.15);
+
+border-radius:50%;
+
+top:-120px;
+right:-100px;
+
+filter:blur(20px);
+
+}
+
+.gift-card::after{
+
+content:"";
+
+position:absolute;
+
+width:180px;
+height:180px;
+
+background:
+rgba(255,255,255,.12);
+
+border-radius:50%;
+
+bottom:-60px;
+left:-60px;
+
+filter:blur(15px);
+
+}
+
+/* GIFT SCREEN */
+
+#giftScreen{
+
+background:linear-gradient(
+135deg,
+#1b4332,
+#588157,
+#dad7cd
+);
+
+justify-content:center;
+align-items:center;
+
+}
+/* ANIMASI KABUR */
+
+.gift-opening{
+
+animation:giftDisappear 1.2s forwards;
+
+}
+
+@keyframes giftDisappear{
+
+0%{
+opacity:1;
+transform:scale(1);
+filter:blur(0);
+}
+
+100%{
+opacity:0;
+transform:scale(.5);
+filter:blur(25px);
+}
+
+}
+@keyframes bowFloat{
+
+0%,100%{
+
+transform:
+translateX(-50%)
+translateY(0);
+
+}
+
+50%{
+
+transform:
+translateX(-50%)
+translateY(-8px);
+
+}
+
+}
+
+@keyframes giftFloat{
+
+0%,100%{
+
+transform:
+translateY(0);
+
+}
+
+50%{
+
+transform:
+translateY(-10px);
+
+}
+
+}
+/* CAHAYA HADIAH */
+
+.magic-light{
+
+position:absolute;
+
+left:50%;
+top:50%;
+
+width:20px;
+height:20px;
+
+transform:translate(-50%,-50%);
+
+border-radius:50%;
+
+background:white;
+
+box-shadow:
+0 0 40px white,
+0 0 80px #fff,
+0 0 120px #fff;
+
+opacity:0;
+
+pointer-events:none;
+
+z-index:100;
+
+}
+
+.magic-light.show{
+
+animation:magicLight 1.5s forwards;
+
+}
+
+@keyframes magicLight{
+
+0%{
+
+opacity:0;
+transform:translate(-50%,-50%) scale(.2);
+
+}
+
+40%{
+
+opacity:1;
+transform:translate(-50%,-50%) scale(8);
+
+}
+
+100%{
+
+opacity:0;
+transform:translate(-50%,-50%) scale(25);
+
+}
+
+}
+#loveArrow{
+
+margin-top:70px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:40px;
+
+}
+#heartTarget{
+
+position:relative;
+
+font-size:120px;
+
+cursor:pointer;
+
+transition:.5s;
+
+}
+
+#heartTarget:hover{
+
+transform:scale(1.08);
+
+}
+
+#arrow{
+
+font-size:80px;
+
+transition:1s;
+
+}
+#clickText{
+
+position:absolute;
+
+left:50%;
+top:50%;
+
+transform:translate(-50%,-50%);
+
+font-size:20px;
+font-weight:bold;
+
+color:white;
+
+text-shadow:0 0 10px black;
+
+pointer-events:none;
+
+}
+
+#loveArrow:hover{
+
+transform:scale(1.08);
+
+}
+#finalLove{
+background:
+radial-gradient(circle at top,#3f6b54,#1b4332 65%,#132f24);
+
+overflow:hidden;
+position:relative;
+backdrop-filter:blur(4px);
+}
+
+#finalLove::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(15,35,25,.35);
+backdrop-filter:blur(7px);
+z-index:0;
+}
+
+#finalLove>*{
+position:relative;
+z-index:2;
+}
+#finalLove h1{
+font-family:'Cormorant Garamond',serif;
+font-size:68px;
+font-weight:600;
+letter-spacing:2px;
+margin-bottom:10px;
+}
+
+.finalText{
+font-family:'Cormorant Garamond',serif;
+font-size:58px;
+font-weight:600;
+line-height:1.15;
+text-align:center;
+margin-bottom:15px;
+text-shadow:0 0 20px rgba(255,255,255,.15);
+}
+
+.finalSub{
+font-family:'Segoe Script',cursive;
+font-size:30px;
+font-weight:300;
+opacity:.9;
+letter-spacing:2px;
+}
+
+#finalLove::before{
+content:"";
+position:absolute;
+width:450px;
+height:450px;
+border-radius:50%;
+background:rgba(255,255,255,.05);
+filter:blur(80px);
+top:-150px;
+right:-120px;
+}
+
+#finalLove::after{
+content:"";
+position:absolute;
+width:350px;
+height:350px;
+border-radius:50%;
+background:rgba(255,255,255,.04);
+filter:blur(80px);
+bottom:-120px;
+left:-100px;
+}
+
+#loveArea{
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+margin-top:40px;
+position:relative;
+
+}
+
+#loveHeart{
+
+font-size:150px;
+position:relative;
+transition:.8s;
+cursor:pointer;
+user-select:none;
+
+filter:drop-shadow(0 0 18px rgba(255,255,255,.45));
+
+}
+
+#loveArrow{
+
+position:absolute;
+
+left:50%;
+
+top:60px;
+
+transform:translateX(-250px);
+
+font-size:70px;
+
+transition:1.2s;
+
+z-index:5;
+
+}
+
+#shootLove{
+
+margin-top:30px;
+
+padding:14px 35px;
+
+border:none;
+
+border-radius:50px;
+
+background:white;
+
+color:#234b39;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+}
+
+#shootLove:hover{
+
+transform:scale(1.06);
+
+}
+/* ========================= */
+/* JAR OF LOVE */
+/* ========================= */
+
+#jarScreen{
+background:linear-gradient(135deg,#1b4332,#588157,#dad7cd);
+overflow:hidden;
+}
+
+#jarScreen h1{
+font-family:'Cormorant Garamond',serif;
+font-size:65px;
+margin-bottom:10px;
+}
+
+.jarText{
+font-size:22px;
+letter-spacing:1px;
+margin-bottom:40px;
+opacity:.95;
+}
+
+#loveJar{
+
+position:relative;
+
+width:240px;
+height:360px;
+
+margin:50px auto;
+
+cursor:pointer;
+
+background:linear-gradient(
+180deg,
+rgba(255,255,255,.32),
+rgba(255,255,255,.12)
+);
+
+border:3px solid rgba(255,255,255,.55);
+
+border-radius:35px 35px 80px 80px;
+
+overflow:hidden;
+
+backdrop-filter:blur(12px);
+
+box-shadow:
+0 30px 60px rgba(0,0,0,.18),
+inset 0 0 30px rgba(255,255,255,.4);
+
+transition:.35s;
+
+}
+#loveJar::before{
+
+content:"";
+
+position:absolute;
+
+top:-18px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:170px;
+height:38px;
+
+border-radius:12px;
+
+background:linear-gradient(
+180deg,
+#efefef,
+#cfcfcf
+);
+
+border:2px solid rgba(255,255,255,.8);
+
+box-shadow:
+0 5px 10px rgba(0,0,0,.15);
+
+}
+#loveJar::after{
+
+content:"";
+
+position:absolute;
+
+left:22px;
+top:30px;
+
+width:25px;
+height:270px;
+
+background:rgba(255,255,255,.25);
+
+border-radius:50px;
+
+filter:blur(2px);
+
+}
+#loveJar:hover{
+
+transform:scale(1.08);
+
+}
+
+.shake{
+
+animation:jarShake .5s;
+
+}
+
+@keyframes jarShake{
+
+0%{transform:rotate(0deg);}
+20%{transform:rotate(-12deg);}
+40%{transform:rotate(12deg);}
+60%{transform:rotate(-10deg);}
+80%{transform:rotate(10deg);}
+100%{transform:rotate(0deg);}
+
+}
+
+#loveNote{
+
+margin-top:35px;
+
+width:450px;
+max-width:90%;
+
+padding:28px 32px;
+
+background:
+linear-gradient(
+180deg,
+#fffdf8,
+#f8f6ef
+);
+
+color:#234b39;
+
+border-radius:24px;
+
+border:2px solid rgba(255,255,255,.65);
+
+font-size:28px;
+
+font-weight:700;
+
+line-height:1.9;
+
+letter-spacing:.6px;
+
+font-family:'Cormorant Garamond',serif;
+box-shadow:
+0 18px 40px rgba(0,0,0,.18),
+inset 0 1px 0 rgba(255,255,255,.9);
+
+animation:noteShow .45s;
+
+}
+
+@keyframes noteShow{
+
+from{
+
+opacity:0;
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+#jarButtons{
+
+margin-top:30px;
+
+display:flex;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+#shootLove:active{
+
+transform:scale(.92);
+
+}
+
+@keyframes heartBeat{
+
+0%{transform:scale(1);}
+50%{transform:scale(1.25);}
+100%{transform:scale(1);}
+
+}
+
+.loveClick{
+
+animation:heartBeat .35s;
+
+}
+.paper{
+
+position:absolute;
+
+width:55px;
+height:40px;
+
+background:#fffaf0;
+
+border-radius:8px;
+
+box-shadow:
+0 4px 10px rgba(0,0,0,.15);
+
+}
+
+.paper::after{
+
+content:"❤️";
+
+position:absolute;
+
+bottom:-12px;
+left:50%;
+
+transform:translateX(-50%);
+
+font-size:18px;
+
+}
+.p1{left:22px;top:78px;transform:rotate(-15deg);}
+.p2{left:105px;top:90px;transform:rotate(10deg);}
+.p3{left:65px;top:140px;transform:rotate(18deg);}
+.p4{left:145px;top:150px;transform:rotate(-12deg);}
+.p5{left:32px;top:205px;transform:rotate(12deg);}
+.p6{left:115px;top:228px;transform:rotate(-18deg);}
+.p7{left:70px;top:255px;transform:rotate(5deg);}
+.p8{left:145px;top:110px;transform:rotate(16deg);}
+.p9{left:18px;top:130px;transform:rotate(-8deg);}
+.p10{left:92px;top:185px;transform:rotate(-5deg);}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"></head>
+
+<body>
+
+<!-- FLOATING EMOJI -->
+
+<script>
+
+const emojis=[
+"🐱","🐸","❤️","💚","🤍",
+"💕","🐈","🍀","💞","🐸"
+];
+
+for(let i=0;i<70;i++){
+
+let e=document.createElement("span");
+
+e.className="floating";
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+e.style.left=Math.random()*100+"%";
+e.style.fontSize=(20+Math.random()*30)+"px";
+e.style.animationDuration=(6+Math.random()*10)+"s";
+
+document.body.appendChild(e);
+
+}
+let collectedHearts=0;
+
+function startHeartGame(){
+
+const container=
+document.getElementById("heartContainer");
+
+const spawn=setInterval(()=>{
+
+if(collectedHearts>=8){
+
+clearInterval(spawn);
+
+setTimeout(()=>{
+
+document
+.getElementById("heartGame")
+.classList.add("hidden");
+
+document
+.getElementById("giftScreen")
+.classList.remove("hidden");
+
+},1000);
+
+return;
+
+}
+
+const heart=
+document.createElement("div");
+
+heart.className="gameHeart";
+
+heart.innerHTML="💖";
+
+heart.style.left=
+Math.random()*80+"%";
+
+heart.style.animationDuration=
+(4+Math.random()*3)+"s";
+
+heart.onclick=function(){
+
+collectedHearts++;
+
+document.getElementById(
+"heartCount"
+).innerHTML=
+"Collected Hearts ("+
+collectedHearts+
+"/8)";
+
+heart.innerHTML="💥";
+
+setTimeout(()=>{
+
+heart.remove();
+
+},200);
+
+};
+
+container.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},7000);
+
+},800);
+
+}
+
+
+
+</script>
+
+<!-- OPENING -->
+
+<div class="screen" id="opening">
+
+<h1>For u Mohammad Nazif Darwisy ❤️</h1>
+
+<p>
+Hi Sayanggg,<br>
+I made this just for you!
+</p>
+
+<div>
+
+<button class="btn" onclick="startLove()">
+OK Babe 💚
+</button>
+
+<button class="btn" id="runBtn">
+OK
+</button>
+
+</div>
+
+</div>
+
+<!-- LOADING -->
+
+<div class="screen hidden" id="loading">
+
+<div class="loader">❤️</div>
+
+<h2 style="margin-top:20px;">
+Preparing something special for you...
+</h2>
+
+</div>
+
+<!-- PASSWORD -->
+
+<div class="screen hidden" id="passwordScreen">
+
+<h1 style="font-size:2.5rem;">
+Awas kalo gabisa ya ❤️
+</h1>
+
+<div class="error-message" id="msg">
+</div>
+
+<p style="
+font-size:22px;
+font-weight:bold;
+margin-bottom:20px;
+">
+🔒 Enter our secret code (8)
+</p>
+
+<input
+type="password"
+id="password"
+readonly
+
+>
+
+<div class="keypad">
+
+<button class="key" onclick="addNum(1)">1</button> <button class="key" onclick="addNum(2)">2</button> <button class="key" onclick="addNum(3)">3</button>
+
+<button class="key" onclick="addNum(4)">4</button> <button class="key" onclick="addNum(5)">5</button> <button class="key" onclick="addNum(6)">6</button>
+
+<button class="key" onclick="addNum(7)">7</button> <button class="key" onclick="addNum(8)">8</button> <button class="key" onclick="addNum(9)">9</button>
+
+<button class="key" onclick="checkPassword()">
+ENTER
+</button>
+
+<button class="key" onclick="addNum(0)">
+0
+</button>
+
+<button class="key" onclick="clearPass()">
+⌫
+</button>
+
+</div>
+
+</div>
+<!-- PERTANYAAN 1 -->
+
+<div class="screen hidden" id="loveQuestion">
+
+<h1>Tapi kamu sayang ga sama aku? ❤️</h1>
+
+<div>
+
+<button class="btn" id="fakeLove">
+Ya, sayang
+</button>
+
+<button class="btn" onclick="showContinueQuestion()">
+Iyaa, aku sayang dan cinta banget sama kamu sayang 💚
+</button>
+
+</div>
+
+</div>
+
+<!-- PERTANYAAN 2 -->
+
+<div class="screen hidden" id="continueQuestion">
+
+<h1>Mau lanjut ga? 🐸</h1>
+
+<div>
+
+<button class="btn" id="fakeContinue">
+Yaudah, mau
+</button>
+
+<button class="btn" onclick="finalPage()">
+Mau banget sayang 💚
+</button>
+
+</div>
+
+</div>
+<!-- GAME HEART -->
+
+<div class="screen hidden" id="heartGame" style="
+background:
+linear-gradient(
+180deg,
+rgba(27,67,50,.92),
+rgba(88,129,87,.92),
+rgba(218,215,205,.92)
+);
+backdrop-filter:blur(5px);
+">
+
+<h1>❤️ Heart Hunter ❤️</h1>
+
+<h2 id="heartCount">Collected Hearts (0/8)</h2>
+
+<p>TAP TO SHOOT THE HEARTS</p>
+
+<div id="heartContainer"></div>
+
+</div>
+
+<!-- GIFT SCREEN -->
+<div class="screen hidden" id="giftScreen">
+<div class="gift-card">
+<div class="magic-light" id="magicLight"></div>
+
+<h1>Okay, ini hadiahnya Sayang ❤️</h1>
+
+<p>TAP THE GIFT BOX TO OPEN IT 🎀</p>
+<p style="
+font-size:16px;
+opacity:.75;
+margin-top:-30px;
+margin-bottom:35px;
+letter-spacing:2px;
+">
+Made with all my love 💚
+</p>
+<div id="giftBox">
+
+<div class="gift-lid"></div>
+
+<div class="gift-body">
+
+<div class="gift-ribbon-v"></div>
+<div class="gift-ribbon-h"></div>
+
+<div class="gift-bow">
+🎀
+</div>
+
+</div>
+</div>
+</div>
+
+</div>
+<!-- LETTER SCREEN -->
+
+<div class="screen hidden" id="letterScreen">
+<div class="letter-card">
+<h1>💌 A Letter For You 💌</h1>
+
+<div id="envelopeBox">
+
+<div id="envelope">
+
+<div class="envelope-flap"></div>
+
+<div class="envelope-body"></div>
+
+<div class="seal">
+💗
+</div>
+
+<div class="open-text">
+OPEN
+</div>
+
+</div>
+
+<p class="hint-text">
+Klik Suratnya Sayang 💌
+</p>
+
+</div>
+<div id="letterContent" class="hidden letter-animate">
+
+    <div class="letter-paper">
+
+<div class="corner tl">🐱</div>
+<div class="corner tr">🐸</div>
+<div class="corner bl">💚</div>
+<div class="corner br">🌷</div>
+
+<h2 style="
+text-align:center;
+margin-bottom:30px;
+font-size:36px;
+color:#2d6a4f;
+font-family:'Cormorant Garamond',serif;
+font-weight:600;
+letter-spacing:.5px;
+">
+        💌 To My Favorite Person,
+        <br>
+        Mohammad Nazif Darwisy 💚
+        </h2>
+
+        <div class="letter-text">
+
+            <p>
+            Jujur aku kadang masih ga nyangka dari awalnya ketemu di Roblox, main bareng, hiking, ngobrol ga jelas, sampai akhirnya malah jatuh cinta. Aku ga nyangka karena game yang awalnya buat seru-seruan malah bisa mempertemukan aku sama seseorang yang sekarang sangat berarti buat aku.
+            </p>
+
+            <br>
+
+            <p>
+            Di tanggal 8 ini, aku mau ngucapin Selamat 8 Bulan Pacaran sayang. Selama 8 bulan ini kita udah melewati banyak hal, dari chat panjang tiap hari, video call, saling senang dan sedih sampe saling ngangenin. Walaupun aku sama kamu jauh, tapi aku selalu ngerasa kamu deket di hati aku setiap hari.
+            <br><br>
+            Thank you for staying with me all this time.
+            <br>            
+            Terima kasih karena selalu sabar menghadapi aku. Aku tau kadang aku OVT parah, ngambek, marah dan bikin kamu pusing. Tapi gimanapun aku, kamu tetep berusaha buat memahami aku.
+            Thank you for your patience, your kindness, and your love sayangkuuu.
+            </p>
+
+            <br>
+
+            <p>
+            Aku juga bangga sama kamu. Aku tau kamu lagi berusaha buat masa depan kamu. Mungkin jalannya ga mudah, tapi please don't give up. Keep going, okay?
+            <br>
+            Aku percaya kamu bisa dapetin pekerjaan yang lebih baik dari yang sekarang, dengan gaji yang lebih bagus.
+            </p>
+
+            <br>
+
+            <p>
+            Aku juga berdoa semoga Allah kasih kita berdua jalan buat sukses, semoga Allah kasih impian kita bisa tercapai.            
+            <br>
+            Thank you for being part of my life.
+            </p>
+
+            <div class="signature">
+
+                <h3 style="
+                text-align:left;
+                color:#2d6a4f;
+                font-weight:400;
+                ">
+                Happy 8 Months of Us, My Love 💚
+                </h3>
+
+                <p>Aku cinta sama kamu hari ini, besok, dan selamanya.</p>
+
+                <p>With all my love,</p>
+
+<p style="color:#c1121f;">
+Rasma Armelia Fatika ❤️
+</p>
+
+</div> <!-- signature -->
+</div> <!-- letter-text -->
+</div> <!-- letter-paper -->
+
+<h2 style="margin-top:30px;">
+📸 Our Memories 📸
+</h2>
+<div class="photo-grid">
+
+<div class="polaroid"><img src="foto1.jpg"></div>
+<div class="polaroid"><img src="foto2.jpg"></div>
+<div class="polaroid"><img src="foto3.jpg"></div>
+<div class="polaroid"><img src="foto4.jpg"></div>
+<div class="polaroid"><img src="foto5.jpg"></div>
+<div class="polaroid"><img src="foto6.jpg"></div>
+<div class="polaroid"><img src="foto7.jpg"></div>
+<div class="polaroid"><img src="foto8.jpg"></div>
+
+</div>
+
+<h2 style="
+margin-top:50px;
+font-size:30px;
+font-family:'Cormorant Garamond',serif;
+color:white;
+text-align:center;
+">
+Every Picture Holds A Beautiful Memory 💚
+</h2>
+
+<button class="btn"
+onclick="showForeverQuestion()"
+style="margin-top:20px;">
+Next ➜
+</button>
+</div> <!-- letterContent -->
+</div> <!-- letter-card -->
+</div> <!-- letterScreen -->
+<div class="screen hidden" id="foreverQuestion">
+
+<h1>
+Kamu mau ga jadi sayangku selamanya? 💚
+</h1>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+width:700px;
+max-width:90%;
+margin-top:40px;
+">
+
+<button class="btn" onclick="wrongAnswer()">
+Hmm, mau ga ya
+</button>
+
+<button class="btn" onclick="wrongAnswer()">
+Napapa kah ajak si Bulat
+</button>
+
+<button class="btn" onclick="wrongAnswer()">
+Tapi ajak kurus ya
+</button>
+
+<button class="btn" onclick="wrongAnswer()">
+Pikir Jap..
+</button>
+</div>
+
+</div>
+
+<div class="screen hidden" id="colorLove">
+
+<h1>Bah, paham sudah aku ni 😔</h1>
+
+<p>karna gasayang aku, aku uji otakmu</p>
+
+<div id="memoryGame"></div>
+
+</div>
+<div class="screen hidden" id="finalLove">
+
+<h1>Yeayyy 🤍</h1>
+
+<div class="finalText">
+Aku Cinta Kamu
+</div>
+
+<div class="finalSub">
+hari ini, besok, dan selamanya 💚
+</div>
+<div id="loveArea">
+
+    <div id="loveArrow">
+        🏹
+    </div>
+
+    <div id="loveHeart">
+        🤍
+    </div>
+
+    <button id="shootLove">
+        Klik Babe 🤍
+    </button>
+
+</div>
+</div>
+<div class="screen hidden" id="jarScreen">
+
+<h1>Jar Of Love 🤍</h1>
+
+<p class="jarText">
+Click the jar to shake it and pick a note 💚
+</p>
+
+<div id="loveJar">
+
+<div class="paper p1"></div>
+<div class="paper p2"></div>
+<div class="paper p3"></div>
+<div class="paper p4"></div>
+<div class="paper p5"></div>
+<div class="paper p6"></div>
+<div class="paper p7"></div>
+<div class="paper p8"></div>
+<div class="paper p9"></div>
+<div class="paper p10"></div>
+
+</div>
+<div id="loveNote" class="hidden">
+
+</div>
+
+<div id="jarButtons" class="hidden">
+
+<button class="btn" id="shakeAgain">
+Shake The Jar Again 💚
+</button>
+
+<button class="btn" id="fakeNext">
+Next Saja 🙄
+</button>
+
+</div>
+
+</div>
+<div class="screen hidden" id="prankScreen">
+
+<h1 style="font-size:55px;">
+KAMU KAYANYA EMANG GA SAYANG SAMA AKU 😔
+</h1>
+
+<p style="font-size:28px;margin-top:20px;">
+Agatah, Leave saja. Nda payah
+</p>
+
+<button class="btn" id="backJar" style="margin-top:45px;">
+Return 🥺
+</button>
+
+</div>
+
+<div class="screen hidden" id="hopeScreen">
+
+<h1 style="
+font-family:'Cormorant Garamond',serif;
+font-size:75px;
+letter-spacing:3px;
+">
+HOPE YOU LIKE IT 🤍
+</h1>
+
+<p style="
+font-size:28px;
+margin-top:25px;
+font-family:'Cormorant Garamond',serif;
+">
+Made with all my love,
+just for you. 💚
+</p>
+
+</div>
+<script>
+
+/* TOMBOL KABUR */
+
+const runBtn=document.getElementById("runBtn");
+
+runBtn.addEventListener("mouseover",()=>{
+
+
+runBtn.style.position="absolute";
+
+runBtn.style.left=
+Math.random()*80+"%";
+
+runBtn.style.top=
+Math.random()*80+"%";
+
+});
+
+/* LOADING */
+
+function startLove(){
+
+document.getElementById("opening").classList.add("hidden");
+
+setTimeout(()=>{
+
+document.getElementById("loading").classList.remove("hidden");
+
+},100);
+
+setTimeout(()=>{
+
+document.getElementById("loading").classList.add("hidden");
+
+document.getElementById("passwordScreen").classList.remove("hidden");
+
+},2500);
+
+
+setTimeout(()=>{
+
+document
+.getElementById("loading")
+.classList.add("hidden");
+
+},3000);
+
+}
+
+/* PASSWORD */
+
+let pass="";
+let attempts=0;
+
+function addNum(num){
+
+if(pass.length<8){
+
+pass+=num;
+
+document
+.getElementById("password")
+.value=pass;
+
+}
+
+}
+
+function clearPass(){
+
+pass=pass.slice(0,-1);
+
+document
+.getElementById("password")
+.value=pass;
+
+}
+
+function checkPassword(){
+
+const msg=document.getElementById("msg");
+
+if(pass==="08112025"){
+
+msg.classList.add("success");
+
+msg.innerHTML=
+"✅ Correct Password My Love";
+
+setTimeout(()=>{
+
+document
+.getElementById("passwordScreen")
+.classList.add("hidden");
+
+document
+.getElementById("loveQuestion")
+.classList.remove("hidden");
+
+},1000);
+
+}else{
+
+attempts++;
+
+let text="";
+
+switch(attempts){
+
+case 1:
+text="❌ Kayanya kamu ga sayang aku";
+break;
+
+case 2:
+text="❌ Tuhkan, kamu bener ga sayang aku";
+break;
+
+case 3:
+text="❌ Astaghfirullah masih salah juga";
+break;
+
+case 4:
+text="❌ OK! Paham sudah aku ni";
+break;
+
+default:
+text="❌ GAUSA HUBUNGIN AKU LAGI";
+}
+
+msg.classList.remove("success");
+msg.innerHTML=text;
+
+pass="";
+document.getElementById("password").value="";
+
+}
+
+}
+function showContinueQuestion(){
+
+document
+.getElementById("loveQuestion")
+.classList.add("hidden");
+
+document
+.getElementById("continueQuestion")
+.classList.remove("hidden");
+
+}
+
+function finalPage(){
+
+document
+.getElementById("continueQuestion")
+.classList.add("hidden");
+
+document
+.getElementById("heartGame")
+.classList.remove("hidden");
+
+startHeartGame();
+
+}
+
+
+setTimeout(()=>{
+
+const fakeLove=document.getElementById("fakeLove");
+
+if(fakeLove){
+
+fakeLove.addEventListener("mouseover",()=>{
+
+fakeLove.style.position="absolute";
+
+fakeLove.style.left=
+Math.random()*80+"%";
+
+fakeLove.style.top=
+Math.random()*80+"%";
+
+});
+
+}
+
+const fakeContinue=document.getElementById("fakeContinue");
+
+if(fakeContinue){
+
+fakeContinue.addEventListener("mouseover",()=>{
+
+fakeContinue.style.position="absolute";
+
+fakeContinue.style.left=
+Math.random()*80+"%";
+
+fakeContinue.style.top=
+Math.random()*80+"%";
+
+});
+
+}
+
+},100);
+document.getElementById("opening").classList.remove("hidden");
+document.getElementById("loading").classList.add("hidden");
+document.getElementById("passwordScreen").classList.add("hidden");
+document.getElementById("loveQuestion").classList.add("hidden");
+document.getElementById("continueQuestion").classList.add("hidden");
+document.getElementById("heartGame").classList.add("hidden");
+document.getElementById("giftScreen").classList.add("hidden");
+document.getElementById("letterScreen").classList.add("hidden");
+document.getElementById("foreverQuestion").classList.add("hidden");
+document.getElementById("colorLove").classList.add("hidden");
+document.getElementById("finalLove").classList.add("hidden");
+
+const giftBox = document.getElementById("giftBox");
+if(giftBox){
+giftBox.addEventListener("click",()=>{
+
+const lid=document.querySelector(".gift-lid");
+
+const light=document.getElementById("magicLight");
+
+lid.style.transform="rotateX(170deg)";
+
+setTimeout(()=>{
+
+light.classList.add("show");
+
+},300);
+
+setTimeout(()=>{
+
+giftBox.style.transition="1.5s";
+
+giftBox.style.opacity="0";
+
+giftBox.style.transform="scale(.7)";
+
+giftBox.style.filter="blur(20px)";
+
+},700);
+
+setTimeout(()=>{
+
+document.getElementById("giftScreen").style.transition="1s";
+
+document.getElementById("giftScreen").style.opacity="0";
+
+},1700);
+
+setTimeout(()=>{
+
+document.getElementById("giftScreen").classList.add("hidden");
+
+const letter=document.getElementById("letterScreen");
+
+letter.classList.remove("hidden");
+
+letter.style.opacity="0";
+
+letter.style.transform="scale(.95)";
+
+setTimeout(()=>{
+
+letter.style.transition="1.2s ease";
+
+letter.style.opacity="1";
+
+letter.style.transform="scale(1)";
+
+},50);
+
+},2500);
+
+});
+}
+const envelope =
+document.getElementById("envelope");
+if(envelope){
+
+
+envelope.addEventListener("click",()=>{
+
+envelope.classList.add("open");
+
+setTimeout(()=>{
+
+document
+.getElementById("envelopeBox")
+.style.display="none";
+
+document
+.getElementById("letterContent")
+.classList.remove("hidden");
+
+document
+.getElementById("letterContent")
+.classList.add("show");
+
+},800);
+
+});
+
+}
+function showForeverQuestion(){
+
+document
+.getElementById("letterScreen")
+.classList.add("hidden");
+
+document
+.getElementById("foreverQuestion")
+.classList.remove("hidden");
+
+}
+
+function wrongAnswer(){
+
+document
+.getElementById("foreverQuestion")
+.classList.add("hidden");
+
+document
+.getElementById("colorLove")
+.classList.remove("hidden");
+
+matchedPairs=0;
+firstCard=null;
+secondCard=null;
+
+startMemoryGame();
+
+}
+const memoryIcons = [
+"🐱","🐱",
+"🐸","🐸",
+"🐰","🐰",
+"🐻","🐻",
+"🐼","🐼",
+"🦊","🦊",
+"🐯","🐯",
+"🐹","🐹"
+];
+
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let matchedPairs = 0;
+
+function startMemoryGame(){
+
+const board =
+document.getElementById("memoryGame");
+
+board.innerHTML="";
+
+const shuffled =
+[...memoryIcons].sort(()=>
+Math.random()-0.5
+);
+
+shuffled.forEach(icon=>{
+
+const card =
+document.createElement("div");
+
+card.className="card";
+
+card.dataset.icon=icon;
+
+card.innerHTML="❓";
+
+card.onclick=()=>flipCard(card);
+
+board.appendChild(card);
+
+});
+
+}
+
+function flipCard(card){
+
+if(lockBoard) return;
+
+if(card.classList.contains("matched"))
+return;
+
+if(card===firstCard)
+return;
+
+card.innerHTML=
+card.dataset.icon;
+
+card.classList.add("flipped");
+
+if(!firstCard){
+
+firstCard=card;
+return;
+
+}
+
+secondCard=card;
+
+if(
+firstCard.dataset.icon===
+secondCard.dataset.icon
+){
+
+firstCard.classList.add("matched");
+secondCard.classList.add("matched");
+
+matchedPairs++;
+
+firstCard=null;
+secondCard=null;
+
+if(matchedPairs===8){
+
+setTimeout(()=>{
+
+document
+.getElementById("colorLove")
+.classList.add("hidden");
+
+document
+.getElementById("finalLove")
+.classList.remove("hidden");
+
+},800);
+
+}
+
+}else{
+
+lockBoard=true;
+
+setTimeout(()=>{
+
+firstCard.innerHTML="❓";
+secondCard.innerHTML="❓";
+
+firstCard.classList.remove("flipped");
+secondCard.classList.remove("flipped");
+
+firstCard=null;
+secondCard=null;
+
+lockBoard=false;
+
+},900);
+
+}
+
+}
+const shootLove = document.getElementById("shootLove");
+const loveArrow = document.getElementById("loveArrow");
+const loveHeart = document.getElementById("loveHeart");
+
+shootLove.onclick = () => {
+
+    loveHeart.innerHTML = "❤️";
+    loveHeart.classList.add("loveClick");
+
+    loveArrow.style.transform = "translateX(230px)";
+    loveArrow.style.left = "53%";
+
+    setTimeout(() => {
+        loveHeart.classList.remove("loveClick");
+    }, 350);
+
+    setTimeout(() => {
+        createLoveTransition();
+    }, 900);
+
+};
+
+function createLoveTransition(){
+
+    for(let i=0;i<180;i++){
+
+        setTimeout(()=>{
+
+            const love=document.createElement("div");
+
+            love.innerHTML=["❤️","🤍","💚","💕"][Math.floor(Math.random()*4)];
+
+            love.style.position="fixed";
+            love.style.left=Math.random()*100+"vw";
+            love.style.top=Math.random()*100+"vh";
+            love.style.fontSize=(18+Math.random()*38)+"px";
+            love.style.pointerEvents="none";
+            love.style.zIndex="99999";
+            love.style.opacity="0.25";
+            love.style.transition="all 1.6s ease";
+
+            document.body.appendChild(love);
+
+            setTimeout(()=>{
+
+                love.style.opacity="0.65";
+
+                love.style.transform=
+                `translate(${(Math.random()-0.5)*500}px,
+                ${(Math.random()-0.5)*500}px)
+                scale(${1+Math.random()*2})
+                rotate(${Math.random()*720}deg)`;
+
+            },30);
+
+            setTimeout(()=>{
+
+                love.style.opacity="0";
+
+            },1300);
+
+            setTimeout(()=>{
+
+                love.remove();
+
+            },1700);
+
+        },i*12);
+
+    }
+
+    setTimeout(()=>{
+
+        document.getElementById("finalLove").classList.add("hidden");
+        document.getElementById("jarScreen").classList.remove("hidden");
+
+    },2000);
+
+}
+const notes=[
+
+"Thanks for being part of my days and making them feel special. ❤️",
+
+"I hope we keep creating memories, big and small, together. 🤍",
+
+"You deserve the whole world and I'll always love you. 💚",
+
+"You make my ordinary days feel extraordinary.",
+
+"Thank you for choosing me every single day.",
+
+"I'm always proud of you.",
+
+"Don't forget to eat well today, okay? 🥺",
+
+"No matter how hard life gets, I'll stay beside you.",
+
+"You are my favorite notification.",
+
+"I'm lucky that Roblox brought me to you.",
+
+"I'll always be your biggest supporter.",
+
+"You'll achieve everything you dream of.",
+
+"I'm always praying for your happiness.",
+
+"My heart feels at home whenever I'm with you.",
+
+"I'll keep loving you today, tomorrow and forever. ❤️"
+
+];
+
+let firstPick=true;
+
+const jar=document.getElementById("loveJar");
+
+const note=document.getElementById("loveNote");
+
+const buttons=document.getElementById("jarButtons");
+
+const shakeBtn=document.getElementById("shakeAgain");
+
+const fakeNext=document.getElementById("fakeNext");
+jar.onclick=()=>{
+
+jar.classList.remove("shake");
+
+void jar.offsetWidth;
+
+jar.classList.add("shake");
+
+setTimeout(()=>{
+
+note.classList.remove("hidden");
+
+buttons.classList.remove("hidden");
+
+note.innerHTML=
+
+notes[Math.floor(Math.random()*notes.length)];
+
+if(firstPick){
+
+fakeNext.innerHTML="Next Saja 🙄";
+
+}else{
+
+fakeNext.innerHTML="Next Ya Babe 💚";
+
+}
+
+},500);
+
+};
+
+shakeBtn.onclick=()=>{
+
+firstPick=false;
+
+jar.click();
+
+};
+const prank=document.getElementById("prankScreen");
+const hope=document.getElementById("hopeScreen");
+const backJar=document.getElementById("backJar");
+
+fakeNext.onclick=()=>{
+
+if(firstPick){
+
+document.getElementById("jarScreen").classList.add("hidden");
+prank.classList.remove("hidden");
+
+}else{
+
+document.getElementById("jarScreen").classList.add("hidden");
+hope.classList.remove("hidden");
+
+}
+
+};
+
+backJar.onclick=()=>{
+
+prank.classList.add("hidden");
+document.getElementById("jarScreen").classList.remove("hidden");
+
+};
+</script>
+</body>
+</html>
